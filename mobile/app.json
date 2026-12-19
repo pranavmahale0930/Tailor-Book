@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "TailorBook",
+    "slug": "tailorbook",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "tailorbook",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#FAF8F5"
+    },
+    "android": {
+      "package": "com.tailorbook.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#3D352E"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
