@@ -6,6 +6,8 @@ import { authRateLimiter } from '../../middleware/rateLimiter';
 import {
   registerSchema,
   loginSchema,
+  refreshTokenSchema,
+  logoutSchema,
   updateProfileSchema,
   changePasswordSchema,
 } from './auth.validation';
@@ -14,6 +16,8 @@ const router = Router();
 
 router.post('/register', authRateLimiter, validateBody(registerSchema), authController.register);
 router.post('/login', authRateLimiter, validateBody(loginSchema), authController.login);
+router.post('/refresh', authRateLimiter, validateBody(refreshTokenSchema), authController.refresh);
+router.post('/logout', validateBody(logoutSchema), authController.logout);
 
 router.get('/me', authenticate, authController.me);
 router.patch('/profile', authenticate, validateBody(updateProfileSchema), authController.updateProfile);

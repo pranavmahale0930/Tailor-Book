@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { authApi } from '@/api/auth.api';
 import { useAuthStore } from '@/store/authStore';
-import { AppCard, FilterChip, SectionHeader } from '@/components/ui';
+import { AppCard, SectionHeader, SegmentedControl } from '@/components/ui';
 import { colors, spacing, typography } from '@/theme';
 import type { Language } from '@/types';
 
@@ -79,7 +79,9 @@ export default function SettingsScreen() {
     if (lang === currentLang || changingLang) return;
     setChangingLang(true);
     try {
+      // Update immediately on device without logging out the user
       await setLanguageLocal(lang);
+      // Persist to the authenticated account profile in PostgreSQL
       const res = await authApi.updateProfile({ language: lang });
       updateSessionData(res.user, res.shop);
     } catch {
@@ -151,18 +153,16 @@ export default function SettingsScreen() {
             />
             <Text style={typography.bodyMedium}>{t('settings.language')}</Text>
           </View>
-          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-            <FilterChip
-              label="English"
-              selected={currentLang === 'EN'}
-              onPress={() => void handleLanguageChange('EN')}
-            />
-            <FilterChip
-              label="मराठी"
-              selected={currentLang === 'MR'}
-              onPress={() => void handleLanguageChange('MR')}
-            />
-          </View>
+          <SegmentedControl<Language>
+            value={currentLang}
+            disabled={changingLang}
+            onChange={(next) => void handleLanguageChange(next)}
+            options={[
+              { value: 'EN', label: 'English' },
+              { value: 'MR', label: 'मराठी' },
+            ]}
+            style={{ width: 168 }}
+          />
         </View>
         <SettingsRow
           icon="currency-inr"

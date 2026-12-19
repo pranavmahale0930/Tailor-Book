@@ -4,7 +4,9 @@ export const API_BASE_URL =
   process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '') || 'http://10.0.2.2:4000/api';
 
 export const SECURE_STORE_KEYS = {
-  AUTH_TOKEN: 'tailorbook_auth_token',
+  ACCESS_TOKEN: 'tailorbook_access_token',
+  REFRESH_TOKEN: 'tailorbook_refresh_token',
+  LEGACY_AUTH_TOKEN: 'tailorbook_auth_token',
   LANGUAGE: 'tailorbook_language',
 } as const;
 

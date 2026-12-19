@@ -153,11 +153,11 @@ export default function NewOrderScreen() {
       const qty = Math.floor(Number(item.quantity));
       const price = Number(item.unitPrice);
       if (!Number.isFinite(qty) || qty < 1) {
-        setError(`${item.serviceName}: invalid quantity`);
+        setError(`${item.serviceName}: ${t('validation.invalidQuantity')}`);
         return;
       }
       if (!Number.isFinite(price) || price < 0) {
-        setError(`${item.serviceName}: invalid price`);
+        setError(`${item.serviceName}: ${t('validation.invalidPrice')}`);
         return;
       }
       mappedItems.push({

@@ -71,7 +71,7 @@ export default function NewMeasurementScreen() {
         if (!trimmed) continue;
         const num = Number(trimmed);
         if (!Number.isFinite(num) || num <= 0) {
-          setError(`${t(`measurementFields.${k}`)}: invalid number`);
+          setError(`${t(`measurementFields.${k}`)}: ${t('validation.invalidNumber')}`);
           return;
         }
         payloadValues[k] = num;

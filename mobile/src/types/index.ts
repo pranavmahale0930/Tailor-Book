@@ -1,4 +1,4 @@
-export type UserRole = 'OWNER' | 'STAFF';
+export type UserRole = 'SHOP_OWNER' | 'OWNER' | 'STAFF';
 export type Language = 'EN' | 'MR';
 export type GarmentType = 'BLOUSE' | 'KURTI' | 'SUIT' | 'CUSTOM';
 export type MeasurementUnit = 'INCH' | 'CM';
@@ -55,6 +55,9 @@ export interface User {
 
 export interface AuthSession {
   token: string;
+  accessToken: string;
+  refreshToken: string;
+  refreshTokenExpiresAt: string;
   user: User;
   shop: Shop;
 }

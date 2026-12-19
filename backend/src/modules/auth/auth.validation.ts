@@ -24,6 +24,14 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Password is required').max(100),
 });
 
+export const refreshTokenSchema = z.object({
+  refreshToken: z.string().trim().min(20, 'Invalid refresh token').max(512),
+});
+
+export const logoutSchema = z.object({
+  refreshToken: z.string().trim().max(512).optional(),
+});
+
 export const updateProfileSchema = z.object({
   ownerName: z.string().trim().min(2).max(100).optional(),
   email: z.string().trim().email('Invalid email address').optional().or(z.literal('')).nullable(),
@@ -41,5 +49,7 @@ export const changePasswordSchema = z.object({
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
+export type RefreshTokenInput = z.infer<typeof refreshTokenSchema>;
+export type LogoutInput = z.infer<typeof logoutSchema>;
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;

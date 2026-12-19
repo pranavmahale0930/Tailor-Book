@@ -279,6 +279,56 @@ export function FilterChip({
 }
 
 /* -------------------------------------------------------------------------- */
+/* SegmentedControl                                                           */
+/* -------------------------------------------------------------------------- */
+
+export function SegmentedControl<T extends string>({
+  options,
+  value,
+  onChange,
+  disabled = false,
+  style,
+}: {
+  options: Array<{ value: T; label: string }>;
+  value: T;
+  onChange: (next: T) => void;
+  disabled?: boolean;
+  style?: StyleProp<ViewStyle>;
+}) {
+  return (
+    <View style={[styles.segmentedTrack, style]} accessibilityRole="tablist">
+      {options.map((opt) => {
+        const selected = opt.value === value;
+        return (
+          <Pressable
+            key={opt.value}
+            onPress={() => onChange(opt.value)}
+            disabled={disabled}
+            accessibilityRole="tab"
+            accessibilityState={{ selected, disabled }}
+            style={[
+              styles.segmentedOption,
+              selected && styles.segmentedOptionSelected,
+              disabled && styles.btnDisabled,
+            ]}
+          >
+            <Text
+              style={[
+                styles.segmentedLabel,
+                selected && styles.segmentedLabelSelected,
+              ]}
+              numberOfLines={1}
+            >
+              {opt.label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /* DividerRow                                                                 */
 /* -------------------------------------------------------------------------- */
 
@@ -563,6 +613,34 @@ const styles = StyleSheet.create({
   },
   chipTextSelected: {
     color: colors.onPrimary,
+  },
+  segmentedTrack: {
+    flexDirection: 'row',
+    backgroundColor: colors.surfaceSubtle,
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 3,
+  },
+  segmentedOption: {
+    flex: 1,
+    minHeight: 36,
+    borderRadius: radii.sm - 2,
+    paddingHorizontal: spacing.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  segmentedOptionSelected: {
+    backgroundColor: colors.primary,
+  },
+  segmentedLabel: {
+    fontSize: 13,
+    fontWeight: '500',
+    color: colors.textSecondary,
+  },
+  segmentedLabelSelected: {
+    color: colors.onPrimary,
+    fontWeight: '600',
   },
   dividerRow: {
     flexDirection: 'row',

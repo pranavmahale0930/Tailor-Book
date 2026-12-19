@@ -13,7 +13,7 @@ import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { authApi } from '@/api/auth.api';
 import { useAuthStore } from '@/store/authStore';
-import { AppButton, AppCard, AppInput, FilterChip, NoticeBanner } from '@/components/ui';
+import { AppButton, AppCard, AppInput, NoticeBanner, SegmentedControl } from '@/components/ui';
 import { colors, spacing, typography } from '@/theme';
 import { extractErrorMessage } from '@/utils/format';
 import { isValidPhone, normalizePhone } from '@/utils/validation';
@@ -46,7 +46,7 @@ export default function LoginScreen() {
         phone: normalizePhone(phone),
         password,
       });
-      await setSession(session.token, session.user, session.shop);
+      await setSession(session);
     } catch (err) {
       setError(extractErrorMessage(err, t('common.networkError')));
     } finally {
@@ -62,15 +62,14 @@ export default function LoginScreen() {
       >
         <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
           <View style={styles.langRow}>
-            <FilterChip
-              label="English"
-              selected={currentLang === 'EN'}
-              onPress={() => void setLanguageLocal('EN')}
-            />
-            <FilterChip
-              label="मराठी"
-              selected={currentLang === 'MR'}
-              onPress={() => void setLanguageLocal('MR')}
+            <SegmentedControl
+              value={currentLang}
+              onChange={(next) => void setLanguageLocal(next)}
+              options={[
+                { value: 'EN', label: 'English' },
+                { value: 'MR', label: 'मराठी' },
+              ]}
+              style={{ width: 168 }}
             />
           </View>
 

@@ -35,6 +35,7 @@ describeDb('TailorBook End-to-End API Integration Tests', () => {
       prisma.measurement.deleteMany(),
       prisma.serviceCatalog.deleteMany(),
       prisma.customer.deleteMany(),
+      prisma.refreshToken.deleteMany(),
       prisma.user.deleteMany(),
       prisma.shop.deleteMany(),
     ]);

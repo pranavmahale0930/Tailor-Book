@@ -95,6 +95,29 @@
     "SUIT": "Suit / Dress",
     "CUSTOM": "Custom"
   },
+  "roles": {
+    "SHOP_OWNER": "Shop Owner",
+    "OWNER": "Shop Owner",
+    "STAFF": "Staff"
+  },
+  "adjustmentType": {
+    "REVERSAL": "Reversal",
+    "REFUND": "Refund",
+    "ADJUSTMENT": "Adjustment"
+  },
+  "serviceCategories": {
+    "BLOUSE": "Blouse",
+    "SAREE": "Saree",
+    "KURTI": "Kurti",
+    "SUIT": "Suit",
+    "ALTERATION": "Alteration",
+    "CUSTOM": "Custom"
+  },
+  "validation": {
+    "invalidQuantity": "Invalid quantity",
+    "invalidPrice": "Invalid price",
+    "invalidNumber": "Enter a valid number"
+  },
   "unit": {
     "INCH": "Inches",
     "CM": "Centimetres",
@@ -336,12 +359,26 @@
     "newPassword": "New password",
     "confirmPassword": "Confirm new password",
     "passwordMismatch": "New passwords do not match",
-    "passwordUpdated": "Password changed successfully",
+    "passwordUpdated": "Password changed. Please sign in again.",
+    "role": "Role",
+    "languageSaved": "Language updated",
+    "languageSaveOffline": "Language updated on this device. Will sync when online.",
     "exportOrdersCsv": "Export Orders (CSV)",
     "exportPaymentsCsv": "Export Payments (CSV)",
     "exportCustomersCsv": "Export Customers (CSV)",
     "exportSummaryPdf": "Export Business Summary (PDF)",
     "exportSuccess": "Export ready",
-    "exportFailed": "Export failed. Please try again."
+    "exportFailed": "Export failed. Please try again.",
+    "pdfTitle": "Monthly Business Summary",
+    "pdfGenerated": "Generated",
+    "pdfCollectionsSection": "Collections & Financials",
+    "pdfServiceSection": "Service-wise Revenue (This Month)",
+    "pdfPendingSection": "Customer Pending Balances",
+    "pdfServiceCol": "Service",
+    "pdfQtyCol": "Qty",
+    "pdfRevenueCol": "Revenue",
+    "pdfCustomerCol": "Customer",
+    "pdfPhoneCol": "Phone",
+    "pdfPendingCol": "Pending"
   }
 }

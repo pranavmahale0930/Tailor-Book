@@ -263,7 +263,7 @@ export default function ServicesSettingsScreen() {
                 {SERVICE_CATEGORIES.map((cat) => (
                   <FilterChip
                     key={cat}
-                    label={cat}
+                    label={t(`serviceCategories.${cat}`)}
                     selected={category === cat}
                     onPress={() => setCategory(cat)}
                   />

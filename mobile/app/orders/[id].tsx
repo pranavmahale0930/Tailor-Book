@@ -438,7 +438,7 @@ export default function OrderDetailScreen() {
                 {order.adjustments.map((adj, idx) => (
                   <View key={adj.id} style={[styles.itemRow, idx > 0 && styles.rowBorder]}>
                     <View style={{ flex: 1 }}>
-                      <Text style={typography.bodyMedium}>{adj.type}</Text>
+                      <Text style={typography.bodyMedium}>{t(`adjustmentType.${adj.type}`)}</Text>
                       <Text style={typography.caption}>{adj.reason}</Text>
                       <Text style={typography.label}>
                         {formatDateTime(adj.adjustedAt, lang)}

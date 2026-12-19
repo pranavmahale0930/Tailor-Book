@@ -95,6 +95,29 @@
     "SUIT": "सूट / ड्रेस",
     "CUSTOM": "इतर कपडा"
   },
+  "roles": {
+    "SHOP_OWNER": "दुकान मालक",
+    "OWNER": "दुकान मालक",
+    "STAFF": "कर्मचारी"
+  },
+  "adjustmentType": {
+    "REVERSAL": "रिव्हर्स",
+    "REFUND": "परतावा (रिफंड)",
+    "ADJUSTMENT": "समायोजन"
+  },
+  "serviceCategories": {
+    "BLOUSE": "ब्लाऊज",
+    "SAREE": "साडी",
+    "KURTI": "कुर्ती",
+    "SUIT": "सूट / ड्रेस",
+    "ALTERATION": "अल्टरेशन",
+    "CUSTOM": "इतर / कस्टम"
+  },
+  "validation": {
+    "invalidQuantity": "योग्य नग संख्या टाका",
+    "invalidPrice": "योग्य दर टाका",
+    "invalidNumber": "योग्य अंक टाका"
+  },
   "unit": {
     "INCH": "इंच",
     "CM": "सेंटीमीटर",
@@ -336,12 +359,26 @@
     "newPassword": "नवीन पासवर्ड",
     "confirmPassword": "नवीन पासवर्ड पुन्हा टाका",
     "passwordMismatch": "दोन्ही पासवर्ड जुळत नाहीत",
-    "passwordUpdated": "पासवर्ड यशस्वीरीत्या बदलला",
+    "passwordUpdated": "पासवर्ड बदलला. कृपया पुन्हा लॉगिन करा.",
+    "role": "भूमिका",
+    "languageSaved": "भाषा अपडेट झाली",
+    "languageSaveOffline": "भाषा या मोबाईलवर बदलली. इंटरनेट उपलब्ध झाल्यावर खात्यात जतन होईल.",
     "exportOrdersCsv": "ऑर्डर्स एक्सपोर्ट (CSV)",
     "exportPaymentsCsv": "पेमेंट्स एक्सपोर्ट (CSV)",
     "exportCustomersCsv": "ग्राहक एक्सपोर्ट (CSV)",
     "exportSummaryPdf": "व्यवसाय सारांश (PDF)",
     "exportSuccess": "फाईल तयार झाली",
-    "exportFailed": "एक्सपोर्ट अयशस्वी. पुन्हा प्रयत्न करा."
+    "exportFailed": "एक्सपोर्ट अयशस्वी. पुन्हा प्रयत्न करा.",
+    "pdfTitle": "मासिक व्यवसाय सारांश",
+    "pdfGenerated": "तयार केलेली तारीख",
+    "pdfCollectionsSection": "वसुली व आर्थिक सारांश",
+    "pdfServiceSection": "सेवेनुसार उत्पन्न (हा महिना)",
+    "pdfPendingSection": "ग्राहकानुसार येणे बाकी",
+    "pdfServiceCol": "सेवा",
+    "pdfQtyCol": "नग",
+    "pdfRevenueCol": "उत्पन्न",
+    "pdfCustomerCol": "ग्राहक",
+    "pdfPhoneCol": "मोबाईल",
+    "pdfPendingCol": "बाकी"
   }
 }

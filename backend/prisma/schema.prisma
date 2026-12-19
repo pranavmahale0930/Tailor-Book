@@ -13,6 +13,7 @@ datasource db {
 // ---------------------------------------------------------------------------
 
 enum UserRole {
+  SHOP_OWNER
   OWNER
   STAFF
 }
@@ -88,6 +89,7 @@ model Shop {
   updatedAt       DateTime @updatedAt
 
   users              User[]
+  refreshTokens      RefreshToken[]
   customers          Customer[]
   measurements       Measurement[]
   services           ServiceCatalog[]
@@ -105,22 +107,49 @@ model User {
   phone        String   @unique
   email        String?
   passwordHash String
-  role         UserRole @default(OWNER)
+  role         UserRole @default(SHOP_OWNER)
   language     Language @default(EN)
+  tokenVersion Int      @default(0)
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  shop               Shop                 @relation(fields: [shopId], references: [id], onDelete: Restrict)
-  createdMeasurements Measurement[]       @relation("MeasurementCreatedBy")
-  createdOrders      Order[]              @relation("OrderCreatedBy")
-  recordedPayments   Payment[]            @relation("PaymentRecordedBy")
-  recordedAdjustments PaymentAdjustment[] @relation("AdjustmentRecordedBy")
-  statusChanges      OrderStatusHistory[] @relation("StatusChangedBy")
-  auditLogs          OrderAuditLog[]      @relation("AuditChangedBy")
+  shop                Shop                 @relation(fields: [shopId], references: [id], onDelete: Restrict)
+  refreshTokens       RefreshToken[]
+  createdMeasurements Measurement[]        @relation("MeasurementCreatedBy")
+  createdOrders       Order[]              @relation("OrderCreatedBy")
+  recordedPayments    Payment[]            @relation("PaymentRecordedBy")
+  recordedAdjustments PaymentAdjustment[]  @relation("AdjustmentRecordedBy")
+  statusChanges       OrderStatusHistory[] @relation("StatusChangedBy")
+  auditLogs           OrderAuditLog[]      @relation("AuditChangedBy")
 
   @@index([shopId])
   @@map("users")
+}
+
+model RefreshToken {
+  id                  String    @id @default(uuid())
+  userId              String
+  shopId              String
+  tokenHash           String    @unique
+  familyId            String
+  replacedByTokenHash String?
+  lastActiveAt        DateTime  @default(now())
+  expiresAt           DateTime
+  revokedAt           DateTime?
+  revokeReason        String?
+  userAgent           String?
+  ipAddress           String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shop Shop @relation(fields: [shopId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
 }
 
 // ---------------------------------------------------------------------------

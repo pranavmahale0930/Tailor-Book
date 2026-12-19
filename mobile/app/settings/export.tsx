@@ -61,20 +61,20 @@ export default function ExportDataScreen() {
           </head>
           <body>
             <h1>${shop?.name || 'TailorBook'}</h1>
-            <p class="sub">Monthly Business Summary · Generated ${new Date().toLocaleDateString('en-IN')}</p>
-            <h2>Collections &amp; Financials</h2>
+            <p class="sub">${t('settings.pdfTitle')} · ${t('settings.pdfGenerated')} ${new Date().toLocaleDateString('en-IN')}</p>
+            <h2>${t('settings.pdfCollectionsSection')}</h2>
             <table>
-              <tr><td>Today's Collections</td><td class="num">${formatINR(report.collectionsSummary.daily)}</td></tr>
-              <tr><td>Weekly Collections</td><td class="num">${formatINR(report.collectionsSummary.weekly)}</td></tr>
-              <tr><td>Monthly Collections (Net)</td><td class="num">${formatINR(report.collectionsSummary.monthly)}</td></tr>
-              <tr><td>Yearly Collections</td><td class="num">${formatINR(report.collectionsSummary.yearly)}</td></tr>
-              <tr><td>Monthly Order Value (Booked)</td><td class="num">${formatINR(report.metrics.totalOrderValue)}</td></tr>
-              <tr><td>Monthly Delivered Value</td><td class="num">${formatINR(report.metrics.deliveredOrderValue)}</td></tr>
-              <tr><td><strong>Total Outstanding Balance</strong></td><td class="num"><strong>${formatINR(report.metrics.outstandingBalance)}</strong></td></tr>
+              <tr><td>${t('home.todayCollections')}</td><td class="num">${formatINR(report.collectionsSummary.daily)}</td></tr>
+              <tr><td>${t('reports.weekly')}</td><td class="num">${formatINR(report.collectionsSummary.weekly)}</td></tr>
+              <tr><td>${t('reports.monthly')}</td><td class="num">${formatINR(report.collectionsSummary.monthly)}</td></tr>
+              <tr><td>${t('reports.yearly')}</td><td class="num">${formatINR(report.collectionsSummary.yearly)}</td></tr>
+              <tr><td>${t('reports.orderValue')}</td><td class="num">${formatINR(report.metrics.totalOrderValue)}</td></tr>
+              <tr><td>${t('reports.deliveredValue')}</td><td class="num">${formatINR(report.metrics.deliveredOrderValue)}</td></tr>
+              <tr><td><strong>${t('reports.outstanding')}</strong></td><td class="num"><strong>${formatINR(report.metrics.outstandingBalance)}</strong></td></tr>
             </table>
-            <h2>Service-wise Revenue (This Month)</h2>
+            <h2>${t('settings.pdfServiceSection')}</h2>
             <table>
-              <tr><th>Service</th><th class="num">Qty</th><th class="num">Revenue</th></tr>
+              <tr><th>${t('settings.pdfServiceCol')}</th><th class="num">${t('settings.pdfQtyCol')}</th><th class="num">${t('settings.pdfRevenueCol')}</th></tr>
               ${report.serviceWiseRevenue
                 .map(
                   (s) =>
@@ -82,9 +82,9 @@ export default function ExportDataScreen() {
                 )
                 .join('')}
             </table>
-            <h2>Customer Pending Balances</h2>
+            <h2>${t('settings.pdfPendingSection')}</h2>
             <table>
-              <tr><th>Customer</th><th>Phone</th><th class="num">Pending</th></tr>
+              <tr><th>${t('settings.pdfCustomerCol')}</th><th>${t('settings.pdfPhoneCol')}</th><th class="num">${t('settings.pdfPendingCol')}</th></tr>
               ${report.customerPendingBalances
                 .map(
                   (c) =>

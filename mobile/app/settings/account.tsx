@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { authApi } from '@/api/auth.api';
@@ -11,6 +11,7 @@ import { extractErrorMessage } from '@/utils/format';
 export default function AccountSettingsScreen() {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
+  const clearLocalSession = useAuthStore((s) => s.clearLocalSession);
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -37,7 +38,13 @@ export default function AccountSettingsScreen() {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-      setMessage({ text: t('settings.passwordUpdated'), tone: 'success' });
+      // Backend revokes all refresh tokens & increments tokenVersion on password change.
+      Alert.alert(t('settings.changePassword'), t('settings.passwordUpdated'), [
+        {
+          text: t('common.done'),
+          onPress: () => void clearLocalSession(),
+        },
+      ]);
     } catch (err) {
       setMessage({ text: extractErrorMessage(err, t('common.error')), tone: 'danger' });
     } finally {
@@ -60,7 +67,10 @@ export default function AccountSettingsScreen() {
           <AppCard style={{ marginBottom: spacing.md }}>
             <DividerRow label={t('common.name')} value={user?.name || '—'} />
             <DividerRow label={t('common.phone')} value={user?.phone || '—'} />
-            <DividerRow label="Role" value={user?.role || 'OWNER'} />
+            <DividerRow
+              label={t('settings.role')}
+              value={t(`roles.${user?.role || 'SHOP_OWNER'}`)}
+            />
           </AppCard>
 
           <AppCard>
